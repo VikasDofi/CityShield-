@@ -12,6 +12,8 @@ __pycache__/
 .env.*.local
 backend/.env
 frontend/.env
+.flask_secret
+*.flask_secret
 
 # Databases and runtime artifacts
 *.db

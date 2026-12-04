@@ -9,10 +9,13 @@ from app.config import get_settings
 from app.utils.logging import configure_logging
 
 
+logger = configure_logging()
+settings = get_settings()
+app = create_app(settings)
+
+
 def main() -> None:
-    logger = configure_logging()
     try:
-        settings = get_settings()
         logger.info(
             "Starting CityShield AI Flask backend (pid=%s, host=%s, port=%s, env=%s)",
             os.getpid(),
@@ -20,7 +23,6 @@ def main() -> None:
             settings.port,
             settings.flask_env,
         )
-        app = create_app(settings)
         atexit.register(
             lambda: logger.info(
                 "CityShield AI Flask backend shutting down (pid=%s)", os.getpid()

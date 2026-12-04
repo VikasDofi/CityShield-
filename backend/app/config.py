@@ -17,7 +17,10 @@ def _load_env_file() -> None:
 
 
 def _resolve_secret_key(db_path: Path) -> str:
-    env_key = os.getenv("FLASK_SECRET_KEY", "").strip()
+    env_key = (
+        os.getenv("FLASK_SECRET_KEY", "").strip()
+        or os.getenv("Flask_SECRET_KEY", "").strip()
+    )
     if env_key:
         return env_key
     secret_file = db_path.parent / ".flask_secret"
