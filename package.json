@@ -1,0 +1,19 @@
+{
+  "name": "cityshield-ai",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix frontend run dev -- --host 0.0.0.0 --port 5174 --strictPort",
+    "start:cityshield": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start-cityshield.ps1",
+    "start:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start-backend.ps1",
+    "start:frontend": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start-frontend.ps1",
+    "repair:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File ./repair-backend.ps1",
+    "watch:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File ./watch-backend.ps1",
+    "dev": "npm --prefix frontend run dev -- --host 0.0.0.0 --port 5174 --strictPort",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "preview": "npm --prefix frontend run preview -- --host 0.0.0.0 --port 5174 --strictPort",
+    "frontend:test": "npm --prefix frontend run test",
+    "backend:test": "backend\\.venv\\Scripts\\python.exe -m pytest backend\\app\\tests -v",
+    "install:frontend": "npm --prefix frontend install"
+  }
+}
